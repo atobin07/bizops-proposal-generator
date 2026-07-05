@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BizOps AI · Proposal Generator</title>
+  <meta name="description" content="Turn a prospect and their pain points into a tailored proposal — solution, pricing tiers, and ROI — powered by Claude." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232a78d6'/%3E%3Ctext x='16' y='23' font-size='18' font-family='sans-serif' font-weight='800' fill='white' text-anchor='middle'%3E%C2%A7%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/app.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo">§</span> BizOps AI <span class="sub">Proposal Generator</span></div>
+    <div class="spacer"></div>
+    <span class="badge"><span class="dot"></span> Powered by Claude</span>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Proposal Generator</h1>
+      <p>Give it a prospect and what hurts. Get back a tailored proposal — executive summary, solution, three pricing tiers, an ROI estimate, and a timeline — ready to send with a light edit.</p>
+    </div>
+
+    <section class="card input-card">
+      <div class="form-grid">
+        <div class="field">
+          <label for="prospect">Prospect company</label>
+          <input id="prospect" type="text" placeholder="e.g. Northwind Logistics" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="budget">Budget / deal size <span class="opt">(optional)</span></label>
+          <input id="budget" type="text" placeholder="e.g. ~$50k/yr" autocomplete="off" />
+        </div>
+      </div>
+      <div class="field" style="margin-bottom:14px">
+        <label for="offering">What you sell <span class="opt">(optional, but sharpens the proposal)</span></label>
+        <input id="offering" type="text" placeholder="e.g. Fleetwise — real-time TMS &amp; dispatch platform" autocomplete="off" />
+      </div>
+
+      <div class="notes-head">
+        <label for="pains">Prospect's pain points, situation &amp; context</label>
+        <button class="link-btn" id="loadExample" type="button">Load example</button>
+      </div>
+      <textarea id="pains" placeholder="What's hurting them, what they've said, goals, constraints, timeline, stakeholders — anything you know."></textarea>
+
+      <div class="actions">
+        <button class="btn" id="generate" type="button">Generate proposal</button>
+        <button class="btn ghost" id="sample" type="button">See sample</button>
+        <span class="hint">Claude drafts a full, tailored proposal — or hit <em>See sample</em> for an instant example.</span>
+      </div>
+
+      <div id="error" class="banner error" style="display:none"><span class="i">!</span><span id="errorText"></span></div>
+    </section>
+
+    <section id="results"></section>
+
+    <p class="foot-note">BizOps AI · Proposal Generator — AI-drafted. Review pricing, ROI, and claims before sending.</p>
+  </main>
+
+  <script src="assets/proposal.js"></script>
+</body>
+</html>

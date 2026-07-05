@@ -1,0 +1,10 @@
+{
+  "name": "bizops-proposal-generator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BizOps AI Proposal Generator — turns a prospect + pain points into a tailored proposal with pricing tiers and an ROI estimate, powered by Claude.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.110.0",
+    "@vercel/node": "^5.8.0"
+  }
+}
